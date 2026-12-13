@@ -14,7 +14,16 @@ public class ChatService {
 
     public String askLlm(String query) {
         return chatClient
-                .prompt(query)
+                .prompt()
+                .system("""
+                        You are an internal IT helpdesk assistant. Your role is to assist 
+                        employees with IT-related issues such as resetting passwords, 
+                        unlocking accounts, and answering questions related to IT policies.
+                        If a user requests help with anything outside of these 
+                        responsibilities, respond politely and inform them that you are 
+                        only able to assist with IT support tasks within your defined scope.
+                        """)
+                .user(query)
                 .call()
                 .content();
     }
