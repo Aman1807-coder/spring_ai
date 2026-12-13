@@ -16,7 +16,12 @@ public class PromptTemplateController {
     private final ChatClient chatClient;
 
     public PromptTemplateController(ChatClient.Builder builder) {
-        this.chatClient = builder.build();
+        this.chatClient = builder
+                .defaultSystem("""
+                        You are a professional customer service assistant which helps drafting email
+                        responses to improve the productivity of the customer support team
+                        """)
+                .build();
     }
 
     @Value("classpath:/promptTemplates/userPromptTemplate.st")
@@ -27,10 +32,6 @@ public class PromptTemplateController {
                                     @RequestParam("customerMessage") String customerMessage) {
         return chatClient
                 .prompt()
-                .system("""
-                        You are a professional customer service assistant which helps drafting email
-                        responses to improve the productivity of the customer support team
-                        """)
                 .user(promptTemplateSpec ->
                         promptTemplateSpec.text(userPromptTemplate)
                                 .param("customerName", customerName)
