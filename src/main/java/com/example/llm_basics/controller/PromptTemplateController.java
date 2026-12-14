@@ -1,6 +1,7 @@
 package com.example.llm_basics.controller;
 
 
+import com.example.llm_basics.advisros.MyCustomAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.beans.factory.annotation.Value;
@@ -22,7 +23,7 @@ public class PromptTemplateController {
                         You are a professional customer service assistant which helps drafting email
                         responses to improve the productivity of the customer support team
                         """)
-                .defaultAdvisors(new SimpleLoggerAdvisor())
+//                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 
@@ -34,6 +35,7 @@ public class PromptTemplateController {
                                     @RequestParam("customerMessage") String customerMessage) {
         return chatClient
                 .prompt()
+                .advisors(new MyCustomAdvisor())
                 .user(promptTemplateSpec ->
                         promptTemplateSpec.text(userPromptTemplate)
                                 .param("customerName", customerName)
