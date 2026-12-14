@@ -4,6 +4,7 @@ package com.example.llm_basics.controller;
 import com.example.llm_basics.advisros.MyCustomAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,12 +19,20 @@ public class PromptTemplateController {
     private final ChatClient chatClient;
 
     public PromptTemplateController(ChatClient.Builder builder) {
+
+        var options = OpenAiChatOptions.builder()
+                        .temperature(0.7)
+                        .frequencyPenalty(0.5)
+                        .presencePenalty(0.2)
+                        .topP(1.0);
+
         this.chatClient = builder
                 .defaultSystem("""
                         You are a professional customer service assistant which helps drafting email
                         responses to improve the productivity of the customer support team
                         """)
 //                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .defaultOptions(options)
                 .build();
     }
 
