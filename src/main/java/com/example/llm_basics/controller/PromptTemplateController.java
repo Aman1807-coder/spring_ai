@@ -2,6 +2,7 @@ package com.example.llm_basics.controller;
 
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,7 @@ public class PromptTemplateController {
                         You are a professional customer service assistant which helps drafting email
                         responses to improve the productivity of the customer support team
                         """)
+                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 

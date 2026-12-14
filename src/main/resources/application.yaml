@@ -9,3 +9,11 @@ spring:
       chat:
         options:
           model: openai/gpt-oss-20b
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
