@@ -9,6 +9,20 @@ spring:
       chat:
         options:
           model: openai/gpt-oss-20b
+        replay-reasoning-content: false
+
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/llm_basics
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
 logging:
   level:
     org:
