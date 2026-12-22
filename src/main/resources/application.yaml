@@ -2,7 +2,16 @@ spring:
   application:
     name: llm-basics
 
+  docker:
+    compose:
+      stop:
+        command: down
+
   ai:
+    model:
+      "embedding": none
+      "embedding.text": google-genai
+
     openai:
       base-url: https://api.groq.com/openai/v1
       api-key: ${GROQ_API_KEY}
@@ -11,11 +20,26 @@ spring:
           model: openai/gpt-oss-20b
         replay-reasoning-content: false
 
+    google:
+      genai:
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            options:
+              model: gemini-embedding-001
+              task-type: RETRIEVAL_DOCUMENT
     chat:
       memory:
         repository:
           jdbc:
             initialize-schema: always
+
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: localhost
+        port: 6334
+        collection-name: eazybytes
 
   datasource:
     url: jdbc:postgresql://localhost:5432/llm_basics
